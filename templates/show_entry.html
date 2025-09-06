@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student List</title>
+  <link href="/static/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-center mb-4">Student List</h2>
+    <a href="{{ url_for('add_or_edit_student_route') }}" class="btn btn-dark mb-3">Add New Student</a>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Fullname</th>
+          <th>Fathername</th>
+          <th>Mothername</th>
+          <th>Address</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>DOB</th>
+          <th>Age</th>
+          <th>Category</th>
+          <th>Gender</th>
+          <th>Course</th>
+          <th>Mode of Study</th>
+          <th>Subjects</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for student in students %}
+        <tr>
+          <td>{{ student.Fullname }}</td>
+          <td>{{ student.Fathername }}</td>
+          <td>{{ student.Mothername }}</td>
+          <td>{{ student.Address }}</td>
+          <td>{{ student.EmailAddress }}</td>
+          <td>{{ student.MobileNo }}</td>
+          <td>{{ student.DOB }}</td>
+          <td>{{ student.Age }}</td>
+          <td>{{ student.Category }}</td>
+          <td>{{ student.Gender }}</td>
+          <td>{{ student.Course }}</td>
+          <td>{{ student.ModeOfStudy }}</td>
+          <td>{{ student.Subjects | join(', ') }}</td>
+          <td>
+            <a href="{{ url_for('add_or_edit_student_route', index=loop.index0) }}" class="btn btn-sm btn-dark"><i class="fa-solid fa-pen"></i></a>
+            <form action="{{ url_for('delete_student', index=loop.index0) }}" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <script src="/static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

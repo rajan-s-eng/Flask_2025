@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Student</title>
+  <link href="/static/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    .container {
+      margin-top: 50px;
+      padding: 20px;
+      background-color: #f3f3f3;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="mb-4">Edit Student</h2>
+    <form action="/edit/{{ index }}" method="POST">
+      <div class="form-group row">
+        <label for="Fullname" class="col-sm-2 col-form-label">Full Name:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Fullname" id="Fullname" value="{{ student.Fullname }}" required>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Fathername" class="col-sm-2 col-form-label">Father Name:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Fathername" id="Fathername" value="{{ student.Fathername }}" required>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Mothername" class="col-sm-2 col-form-label">Mother Name:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Mothername" id="Mothername" value="{{ student.Mothername }}" required>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Address" class="col-sm-2 col-form-label">Address:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Address" id="Address" value="{{ student.Address }}" required>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="EmailAddress" class="col-sm-2 col-form-label">Email Address:</label>
+        <div class="col-sm-10">
+          <input type="email" class="form-control" name="EmailAddress" id="EmailAddress" value="{{ student.EmailAddress }}" required>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="MobileNo" class="col-sm-2 col-form-label">Mobile No:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="MobileNo" id="MobileNo" value="{{ student.MobileNo }}" required>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="DOB" class="col-sm-2 col-form-label">DOB:</label>
+        <div class="col-sm-10">
+          <input type="date" class="form-control" name="DOB" id="DOB" value="{{ student.DOB }}" required onchange="calculateAge()">
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Age" class="col-sm-2 col-form-label">Age:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Age" id="Age" value="{{ student.Age }}" readonly>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Category" class="col-sm-2 col-form-label">Category:</label>
+        <div class="col-sm-10">
+          <select class="form-control" name="Category" id="Category" required>
+            <option value="">Select your category</option>
+            <option value="General" {% if student.Category == 'General' %}selected{% endif %}>General</option>
+            <option value="OBC" {% if student.Category == 'OBC' %}selected{% endif %}>OBC</option>
+            <option value="SC" {% if student.Category == 'SC' %}selected{% endif %}>SC</option>
+            <option value="ST" {% if student.Category == 'ST' %}selected{% endif %}>ST</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Gender" class="col-sm-2 col-form-label">Gender:</label>
+        <div class="col-sm-10">
+          <select class="form-control" name="Gender" id="Gender" required>
+            <option value="">Select your gender</option>
+            <option value="Male" {% if student.Gender == 'Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if student.Gender == 'Female' %}selected{% endif %}>Female</option>
+            <option value="Other" {% if student.Gender == 'Other' %}selected{% endif %}>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Course" class="col-sm-2 col-form-label">Course:</label>
+        <div class="col-sm-10">
+          <select class="form-control-sm" name="Course" id="Course" required>
+            <option value="">Select your course</option>
+            <option value="BCA" {% if student.Course == 'BCA' %}selected{% endif %}>BCA</option>
+            <option value="BBA" {% if student.Course == 'BBA' %}selected{% endif %}>BBA</option>
+            <option value="B.Tech" {% if student.Course == 'B.Tech' %}selected{% endif %}>B.Tech</option>
+            <option value="M.Tech" {% if student.Course == 'M.Tech' %}selected{% endif %}>M.Tech</option>
+            <option value="MBA" {% if student.Course == 'MBA' %}selected{% endif %}>MBA</option>
+            <option value="MCA" {% if student.Course == 'MCA' %}selected{% endif %}>MCA</option>
+            <option value="PhD" {% if student.Course == 'PhD' %}selected{% endif %}>PhD</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Mode of Study:</label>
+        <div class="col-sm-10">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="ModeOfStudy" id="FullTime" value="FullTime" {% if student.ModeOfStudy == 'FullTime' %}checked{% endif %} required>
+            <label class="form-check-label" for="FullTime">Full Time</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="ModeOfStudy" id="PartTime" value="PartTime" {% if student.ModeOfStudy == 'PartTime' %}checked{% endif %}>
+            <label class="form-check-label" for="PartTime">Part Time</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="ModeOfStudy" id="Online" value="Online" {% if student.ModeOfStudy == 'Online' %}checked{% endif %}>
+            <label class="form-check-label" for="Online">Online</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="col-sm-2 col-form-label">Subjects of Interest:</label>
+        <div class="col-sm-10">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject1" value="Mathematics" {% if 'Mathematics' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject1">Mathematics</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject2" value="Physics" {% if 'Physics' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject2">Physics</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject3" value="Chemistry" {% if 'Chemistry' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject3">Chemistry</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject4" value="ComputerScience" {% if 'ComputerScience' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject4">Computer Science</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group row">
+        <div class="col-sm-10 offset-sm-2">
+          <button type="submit" class="btn btn-primary">Update</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <script src="/static/js/jquery-3.5.1.slim.min.js"></script>
+  <script src="/static/js/bootstrap.min.js"></script>
+  <script>
+    function calculateAge() {
+      const dob = $('#DOB').val(); 
+      if (dob) {
+        const birthDate = new Date(dob);
+        const today = new Date();
+        let Age = today.getFullYear() - birthDate.getFullYear();
+        const monthDifference = today.getMonth() - birthDate.getMonth();
+        if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+          Age--;
+        }
+        $('#Age').val(Age); 
+      } else {
+        $('#Age').val('');
+      }
+    }
+    $(document).ready(function() {
+      $('#DOB').change(calculateAge);
+    });
+  </script>
+</body>
+</html>

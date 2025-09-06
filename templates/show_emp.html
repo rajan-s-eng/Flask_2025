@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="container">
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <h2>Employee List</h2>
+        <a href="{{ url_for('add_or_edit_employee_route') }}" class="btn btn-dark">Add New Employee</a>
+    </div>
+    <table class="table table-striped mt-4">
+        <thead class="thead-dark">
+            <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Position</th>
+                <th>Birth Date</th>
+                <th>Age</th>
+                <th>HRA</th>
+                <th>DA</th>
+                <th>Basic Salary</th>
+                <th>Total Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.name }}</td>
+                <td>{{ employee.department }}</td>
+                <td>{{ employee.position }}</td>
+                <td>{{ employee.birth_date }}</td>
+                <td>{{ employee.age }}</td>
+                <td>{{ employee.hra }}</td>
+                <td>{{ employee.da }}</td>
+                <td>{{ employee.basic_salary }}</td>
+                <td>{{ employee.total_salary }}</td>
+                <td>
+                    <a href="{{ url_for('add_or_edit_employee_route', index=loop.index0) }}" class="btn btn-sm btn-dark"><i class="fa-solid fa-pen"></i></a>
+                    <form action="{{ url_for('delete_employee', index=loop.index0) }}" method="POST" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

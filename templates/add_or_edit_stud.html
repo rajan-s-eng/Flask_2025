@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if student %}Edit Student{% else %}Add Student{% endif %}</title>
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <style>
+    [required='required'] {
+      background-color: rgba(197, 224, 231, 0.945);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 class="mb-4">{% if student %}Edit Student{% else %}Add Student{% endif %}</h2>
+    <form action="{{ url_for('add_or_edit_student_route') }}" method="POST">
+      <input type="hidden" name="index" value="{{ index if index is not none else '' }}">
+
+      <div class="form-group row">
+        <label for="Fullname" class="col-sm-2 col-form-label">Full Name:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Fullname" id="Fullname"
+            value="{{ student.Fullname if student else '' }}" placeholder="Enter your full name" required="required" />
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="Fathername" class="col-sm-2 col-form-label">Father Name:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Fathername" id="Fathername"
+            value="{{ student.Fathername if student else '' }}" placeholder="Enter your father's name"
+            required="required" />
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="Mothername" class="col-sm-2 col-form-label">Mother Name:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Mothername" id="Mothername"
+            value="{{ student.Mothername if student else '' }}" placeholder="Enter your mother's name"
+            required="required" />
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="Address" class="col-sm-2 col-form-label">Address:</label>
+        <div class="col-sm-10">
+          <input type="text" class="form-control" name="Address" id="Address"value="{{ student.Address if student else '' }}" placeholder="Enter your address" />
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="EmailAddress" class="col-sm-2 col-form-label">Email Address:</label>
+        <div class="col-sm-4">
+          <input type="email" class="form-control" name="EmailAddress" id="EmailAddress"value="{{ student.EmailAddress if student else '' }}" placeholder="Enter your email address"required="required" />
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="MobileNo" class="col-sm-2 col-form-label">Mobile No:</label>
+        <div class="col-sm-4">
+          <input type="text" class="form-control" name="MobileNo" id="MobileNo"
+            value="{{ student.MobileNo if student else '' }}" placeholder="Enter your mobile number"
+            required="required" />
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="DOB" class="col-sm-2 col-form-label">DOB:</label>
+        <div class="col-sm-4">
+          <input type="date" class="form-control" name="DOB" id="DOB" value="{{ student.DOB if student else '' }}"
+            placeholder="Enter your date of birth" onchange="calculateAge()" required="required">
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="Age" class="col-sm-2 col-form-label">Age:</label>
+        <div class="col-sm-4">
+          <input type="text" class="form-control" name="Age" id="Age" value="{{ student.Age if student else '' }}"
+            placeholder="Your Age will be displayed here" readonly>
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="Category" class="col-sm-2 col-form-label">Category:</label>
+        <div class="col-sm-4">
+          <select class="form-control" name="Category" id="Category" required="required">
+            <option value="">Select your category</option>
+            <option value="General" {% if student and student.Category=='General' %}selected{% endif %}>General</option>
+            <option value="OBC" {% if student and student.Category=='OBC' %}selected{% endif %}>OBC</option>
+            <option value="SC" {% if student and student.Category=='SC' %}selected{% endif %}>SC</option>
+            <option value="ST" {% if student and student.Category=='ST' %}selected{% endif %}>ST</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <label for="Gender" class="col-sm-2 col-form-label">Gender:</label>
+        <div class="col-sm-4">
+          <select class="form-control" name="Gender" id="Gender" required="required">
+            <option value="">Select your gender</option>
+            <option value="Male" {% if student and student.Gender=='Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if student and student.Gender=='Female' %}selected{% endif %}>Female</option>
+            <option value="Other" {% if student and student.Gender=='Other' %}selected{% endif %}>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="Course" class="col-sm-2 col-form-label">Course:</label>
+        <div class="col-sm-4">
+          <select class="form-control-sm" name="Course" id="Course" required="required">
+            <option value="">Select your course</option>
+            <option value="BCA" {% if student and student.Course=='BCA' %}selected{% endif %}>BCA</option>
+            <option value="BBA" {% if student and student.Course=='BBA' %}selected{% endif %}>BBA</option>
+            <option value="B.Tech" {% if student and student.Course=='B.Tech' %}selected{% endif %}>B.Tech</option>
+            <option value="M.Tech" {% if student and student.Course=='M.Tech' %}selected{% endif %}>M.Tech</option>
+            <option value="MBA" {% if student and student.Course=='MBA' %}selected{% endif %}>MBA</option>
+            <option value="MCA" {% if student and student.Course=='MCA' %}selected{% endif %}>MCA</option>
+            <option value="PhD" {% if student and student.Course=='PhD' %}selected{% endif %}>PhD</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="col-sm-2 raw-form-label">Mode of Study:</label>
+        <div class="col-sm-4 ">
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="ModeOfStudy" id="FullTime" value="FullTime" {% if student
+              and student.ModeOfStudy=='FullTime' %}checked{% endif %}>
+            <label class="form-check-label" for="FullTime">Full Time</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="ModeOfStudy" id="PartTime" value="PartTime" {% if student
+              and student.ModeOfStudy=='PartTime' %}checked{% endif %}>
+            <label class="form-check-label" for="PartTime">Part Time</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="ModeOfStudy" id="Online" value="Online" {% if student and
+              student.ModeOfStudy=='Online' %}checked{% endif %}>
+            <label class="form-check-label" for="Online">Online</label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="col-sm-2 raw-form-label">Subjects of Interest:</label>
+        <div class="col-sm-5">
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject1" value="Mathematics" {% if
+              student and 'Mathematics' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject1">Mathematics</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject2" value="Science" {% if student
+              and 'Science' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject2">Science</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject3" value="English" {% if student
+              and 'English' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject3">English</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="Subjects" id="Subject4" value="History" {% if student
+              and 'History' in student.Subjects %}checked{% endif %}>
+            <label class="form-check-label" for="Subject4">History</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group row">
+        <div class="col-sm-4 offset-sm-0">
+          <button type="submit" class="btn btn-dark">{% if student %}Update Student{% else %}Add Student{% endif
+            %}</button>
+          {% if student %}
+          <a href="{{ url_for('show_entry') }}" class="btn btn-secondary">Cancel</a>
+          {% endif %}
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function calculateAge() {
+      const dob = new Date(document.getElementById('DOB').value);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const monthDifference = today.getMonth() - dob.getMonth();
+      if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+      document.getElementById('Age').value = age;
+    }
+  </script>
+  <script src="/static/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

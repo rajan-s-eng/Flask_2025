@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if employee %}Edit Employee{% else %}Add Employee{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <style>
+        .invalid-feedback {
+            display: none;
+        }
+
+        .was-validated .form-control:invalid~.invalid-feedback,
+        .form-control.is-invalid~.invalid-feedback {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="container">
+    <h2 class="my-4">{% if employee %}Edit Employee{% else %}Add Employee{% endif %}</h2>
+    <form id="employeeForm" action="{{ url_for('add_or_edit_employee_route') }}" method="POST" class="needs-validation"
+        novalidate>
+        <input type="hidden" name="index" value="{{ index }}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name:</label>
+            <input type="text" placeholder="Enter Name" id="name" name="name" class="form-control"
+                value="{{ employee.name if employee else '' }}" required>
+            <div class="invalid-feedback">Please fill this field.</div>
+        </div>
+        <div class="mb-3">
+            <label for="department" class="form-label">Department:</label>
+            <input type="text" placeholder="Enter Department" id="department" name="department" class="form-control"
+                value="{{ employee.department if employee else '' }}" required>
+            <div class="invalid-feedback">Please fill this field.</div>
+        </div>
+        <div class="mb-3">
+            <label for="position" class="form-label">Position:</label>
+            <input type="text" placeholder="Enter Position" id="position" name="position" class="form-control"
+                value="{{ employee.position if employee else '' }}" required>
+            <div class="invalid-feedback">Please fill this field.</div>
+        </div>
+        <div class="mb-3">
+            <label for="birth_date" class="form-label">Birth Date:</label>
+            <input type="date" placeholder="Enter Birth Date" id="birth_date" name="birth_date" class="form-control"
+                value="{{ employee.birth_date if employee else '' }}" required>
+            <div class="invalid-feedback">Age cannot be more than 50 and less than 18.</div>
+        </div>
+        <div class="mb-3">
+            <label for="hra" class="form-label">HRA:</label>
+            <input type="number" placeholder="Enter HRA" id="hra" name="hra" class="form-control"
+                value="{{ employee.hra if employee else '' }}" required>
+            <div class="invalid-feedback">HRA cannot exceed 10,000.</div>
+        </div>
+        <div class="mb-3">
+            <label for="da" class="form-label">DA:</label>
+            <input type="number" placeholder="Enter DA" id="da" name="da" class="form-control"
+                value="{{ employee.da if employee else '' }}" required>
+            <div class="invalid-feedback">DA cannot exceed 5,000.</div>
+        </div>
+        <div class="mb-3">
+            <label for="basic_salary" class="form-label">Basic Salary:</label>
+            <input type="number" placeholder="Enter Basic Salary" id="basic_salary" name="basic_salary"
+                class="form-control" value="{{ employee.basic_salary if employee else '' }}" required>
+            <div class="invalid-feedback">Please fill this field.</div>
+        </div>
+        <button type="submit" class="btn btn-dark">{% if employee %}Update Employee{% else %}Add Employee{% endif
+            %}</button>
+        {% if employee %}
+        <a href="{{ url_for('show_emp') }}" class="btn btn-secondary">Cancel</a>
+        {% endif %}
+    </form>
+    <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
+    <script>
+        $(document).ready(function () {
+
+            //it is for input validation for hra , da
+            $('#hra, #da').on('input', function () {
+                var value = $(this).val();
+                console.log('input event:', $(this).attr('id'), 'value:', value);
+                var maxLimit, minLimit;
+
+                switch ($(this).attr('id')) {
+                    case 'hra':
+                        maxLimit = 10000;
+                        minLimit = 2000;
+                        break;
+                    case 'da':
+                        maxLimit = 10000;
+                        minLimit = 2000;
+                        break;
+                }
+                if (value > maxLimit || value < minLimit) {
+                    console.log($(this).attr('id') + ' value out of range: ', value);
+                    $(this).addClass('is-invalid');
+                } else {
+                    console.log($(this).attr('id') + ' value in  range:', value);
+                    $(this).removeClass('is-invalid');
+                }
+            });
+
+            // it is  handle submit event for all field
+            $('#employeeForm').on('submit', function (event) {
+                var valid = true;
+                console.log('form submit event triggred');
+                $(this).find('input[required]').each(function () {
+                    console.log('Checking field: ', $(this).attr('id'), 'value: ', $(this).val());
+                    if (!$(this).val()) {
+                        $(this).addClass('is-invalid');
+                        valid = false;
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+                // it is age limt
+                var birthDate = new Date($('#birth_date').val());
+                console.log('birht date:', birthDate)
+                var today = new Date();
+                var age = today.getFullYear() - birthDate.getFullYear();
+                var monthDiff = today.getMonth() - birthDate.getMonth();
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                console.log('age compute:', age)
+                if (age > 50 || age < 18) {
+                    $('#birth_date').addClass('is-invalid');
+                    valid = false;
+                } else {
+                    $('#birth_date').removeClass('is-invalid');
+                }
+
+                //it is for submit event handling for hra,da
+
+                var hra = $('#hra').val();
+                var da = $('#da').val();
+                console.log('HRA value:', hra, 'DA value:', da);
+                if (hra > 10000 || hra < 2000) {
+                    $('#hra').addClass('is-invalid');
+                    valid = false;
+                }
+                if (da > 10000 || da < 2000) {
+                    $('#da').addClass('is-invalid');
+                    valid = false;
+                }
+
+                if (!valid) {
+                    console.log('form submission validation error');
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
